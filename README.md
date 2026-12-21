@@ -17,12 +17,12 @@
 
 Giga Trader is an end-to-end machine learning pipeline that predicts SPY (S&P 500 ETF) intraday price direction and optimal entry/exit timing. It combines:
 
-- **Swing direction prediction** — Will SPY close up or down today?
-- **Timing prediction** — Does the daily low occur before the daily high? (determines entry strategy)
-- **Entry/exit timing model** — Optimal minute-level entry, exit, stop-loss, and position sizing
+- **Swing direction prediction** - Will SPY close up or down today?
+- **Timing prediction** - Does the daily low occur before the daily high? (determines entry strategy)
+- **Entry/exit timing model** - Optimal minute-level entry, exit, stop-loss, and position sizing
 - **200+ engineered features** spanning technical indicators, market microstructure, alternative data, and cross-asset signals
 - **22 robustness validation methods** ensuring models generalize beyond historical data
-- **Adaptive resource scaling** — automatically detects system hardware (RAM, CPU, GPU) and scales the pipeline up or down
+- **Adaptive resource scaling** - automatically detects system hardware (RAM, CPU, GPU) and scales the pipeline up or down
 
 ### Current Performance
 
@@ -125,16 +125,16 @@ Giga Trader is an end-to-end machine learning pipeline that predicts SPY (S&P 50
 
 Features span 10 categories:
 
-- **Technical** — RSI, MACD, Bollinger Bands, momentum, volatility
-- **Microstructure** — VPIN, dark pools, block structure, Amihud illiquidity
-- **Sentiment** — News, Reddit, crypto, fear/greed, congressional trading
-- **Cross-Asset** — TLT, QQQ, GLD, IWM, EEM, VXX, HYG correlations
-- **Extended Hours** — Premarket/afterhours returns, volume, momentum
-- **Economic** — VIX term structure, yield curve, commodities, FRED data
-- **Statistical** — Entropy, Hurst exponent, wavelets, path signatures, TDA
-- **Regime** — HMM, changepoint detection, Wasserstein distance, drift
-- **Calendar** — Day of week, month, FOMC meetings, options expiry
-- **Options** — Put/call ratio, implied volatility, gamma exposure
+- **Technical** - RSI, MACD, Bollinger Bands, momentum, volatility
+- **Microstructure** - VPIN, dark pools, block structure, Amihud illiquidity
+- **Sentiment** - News, Reddit, crypto, fear/greed, congressional trading
+- **Cross-Asset** - TLT, QQQ, GLD, IWM, EEM, VXX, HYG correlations
+- **Extended Hours** - Premarket/afterhours returns, volume, momentum
+- **Economic** - VIX term structure, yield curve, commodities, FRED data
+- **Statistical** - Entropy, Hurst exponent, wavelets, path signatures, TDA
+- **Regime** - HMM, changepoint detection, Wasserstein distance, drift
+- **Calendar** - Day of week, month, FOMC meetings, options expiry
+- **Options** - Put/call ratio, implied volatility, gamma exposure
 
 ### Adaptive Resource Scaling
 
@@ -152,9 +152,9 @@ The pipeline automatically detects system hardware and scales:
 
 Every model must pass multi-layer validation:
 
-1. **Tier 1** — AUC > 0.56, gap < 0.10, WMES >= 0.45, walk-forward pass
-2. **Tier 2** — Multi-radius HP perturbation, stability score >= 0.60
-3. **Tier 3** — Model-aware fragility < 0.40, suite composite >= 0.45
+1. **Tier 1** - AUC > 0.56, gap < 0.10, WMES >= 0.45, walk-forward pass
+2. **Tier 2** - Multi-radius HP perturbation, stability score >= 0.60
+3. **Tier 3** - Model-aware fragility < 0.40, suite composite >= 0.45
 
 Methods include: CPCV, stability selection, Rashomon set analysis, adversarial overfitting detection, SHAP consistency, permutation importance, label noise tolerance, knockoff gates, and more.
 
@@ -391,6 +391,18 @@ Validated Models → Paper Trading → Live Trading
 
 ---
 
+## Multi-Silo Analog 0-100 Org Brain Pipeline & Ecosystem
+
+- **Continuous `0-100%` Analog Confidence Calibration (`70%` Default Usable Confidence)**: Giga Trader's soft sigmoid targets, WMES stability composites, 22-method robustness spectrum, and conformal/CVaR sizing naturally map onto a continuous `0-100%` (`0-100`) Analog Confidence and Epistemic Contention scale centered on **`70%` (`70/100`) Default Usable Confidence** - retaining lower-confidence or regime-contested candidate models in the SQLite registry with their exact `0-100` stability and fragility telemetry rather than erasing research history behind binary switches.
+- **[org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator)** (MIT): Pure-stdlib Multi-Silo Org Brain workspace generator (`v0.8.0`) with continuous `0-100` Analog Confidence, Signal Strength, and Epistemic Contention calibration, SCD2 snapshot deltas, and zero-dependency STDIO + Streamable HTTP `/mcp/v1` MCP server.
+- **[GitHub Portfolio Org Brain Playground](https://amarel-taylor-scott.github.io/playgrounds/github-portfolio-org-brain/)**: Interactive browser playground exploring multi-silo `0-100` analog confidence and contention across open-source repositories.
+- **[GitHub Multi-Silo Org Brain Example](https://teleionlabs.com/examples/github-org-brain)**: Reference walkthrough fusing CodeGraph, DocGraph, and quantitative model registries in an analog `0-100` Org Brain.
+- **[0-100 Analog Confidence & Contention Grader](https://teleionlabs.com/grader)**: Live grader scoring strategy notes, backtest evidence, and cross-silo epistemic contention on a continuous `0-100%` scale (`70%` Default Usable Confidence).
+- **[Teleion Labs Pricing & Vault Plans](https://teleionlabs.com/pricing)**: Free Sandbox plus Pro, Team, and Agency Multi-Silo Org Brain vaults with hosted remote MCP, vector search, and hybrid knowledge graphs.
+- Agent integration & citations: [SKILL.md](SKILL.md), [llms.txt](llms.txt), and [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md).
+
+---
+
 ## License
 
 This project is proprietary. All rights reserved.
@@ -399,4 +411,4 @@ This project is proprietary. All rights reserved.
 
 ## Author
 
-**Taylor Amarel** — [TaylorAmarelTech](https://github.com/TaylorAmarelTech)
+**Taylor Amarel** - [TaylorAmarelTech](https://github.com/TaylorAmarelTech)
