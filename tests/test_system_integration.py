@@ -26,6 +26,30 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 
+@pytest.fixture
+def seeded_registry(tmp_path, monkeypatch):
+    """Registry DB in a temp folder with one completed experiment and two models.
+
+    The real registry (data/giga_trader.db) is not in the repository, so tests
+    that need recorded experiments must bring their own.
+    """
+    from src.core import registry_db
+    from src.experiment_engine import ExperimentHistory, ExperimentResult
+
+    db = registry_db.RegistryDB(tmp_path / "registry.db")
+    monkeypatch.setattr(registry_db, "_singleton_db", db)
+
+    now = datetime.now().isoformat()
+    result = ExperimentResult.from_dict({
+        "experiment_id": "exp_ok", "status": "completed", "started_at": now,
+        "completed_at": now, "cv_auc_mean": 0.60, "test_auc": 0.60, "config": {},
+    })
+    ExperimentHistory(db=db).add(result)
+    for model_id, auc in (("model_ok", 0.60), ("model_stale", 0.90)):
+        db.add_model(model_id, {"created_at": now, "test_auc": auc, "tier": 3})
+    return db
+
+
 # =============================================================================
 # GATE CHECKER TESTS
 # =============================================================================
@@ -59,7 +83,7 @@ class TestExperimentGateChecker:
         assert ORCHESTRATOR_CONFIG["min_auc_for_paper_trading"] < ORCHESTRATOR_CONFIG["min_auc_for_live_trading"]
         assert ORCHESTRATOR_CONFIG["min_models_above_threshold_paper"] < ORCHESTRATOR_CONFIG["min_models_above_threshold"]
 
-    def test_paper_gates_exclude_stale_models(self):
+    def test_paper_gates_exclude_stale_models(self, seeded_registry):
         """Wave 16: Gates should exclude models with AUC >= 0.85 (pre-Wave-14 leakage)."""
         from src.giga_orchestrator import ExperimentGateChecker
         checker = ExperimentGateChecker()
@@ -70,6 +94,7 @@ class TestExperimentGateChecker:
         assert "completed_experiments" in status
         # Verify the gate checker ran successfully (regardless of pass/fail)
         assert status["completed_experiments"] > 0, "Should have completed experiments"
+        assert status["models_above_threshold"] == 1, "Only the non-stale model should count"
 
 
 # =============================================================================
@@ -323,7 +348,7 @@ class TestFeatureGroupTrainingConfig:
 class TestModelRegistration:
     """Tests for model registration."""
 
-    def test_experiment_history_has_entries(self):
+    def test_experiment_history_has_entries(self, seeded_registry):
         from src.experiment_engine import ExperimentHistory
         from src.core.registry_db import get_registry_db
         history = ExperimentHistory(db=get_registry_db())
